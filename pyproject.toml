@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onnx-kv-memory-estimator"
+version = "0.1.0"
+description = "Calculates exact KV-cache VRAM footprint, max concurrent batch size, and GQA/MQA memory savings across layer counts, head dims, sequence lengths, and FP16/FP8/INT4 precisions"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+onnx-kv-memory-estimator = "onnx_kv_memory_estimator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["onnx_kv_memory_estimator*"]
